@@ -1,8 +1,8 @@
 # github-trending-follow
 
-一个给 AI agent 用的 skill：抓 **GitHub Trending 今日榜**前十真实项目，逐个用中文讲清它做什么、附上链接；看到感兴趣的，还能**对单个项目深挖了解**。
+一个给 AI agent 用的 skill：抓 **GitHub Trending 今日榜**前十真实项目，逐个讲清楚它做了什么、同时附上项目链接；看到感兴趣的项目还能**对单个项目深挖了解**。
 
-核心原则：用脚本抓真实数据 → 让模型用中文解读 → 抓不到就如实报错，**绝不编造**。
+通过用脚本抓真实数据 → 让模型用中文进行解读 → 抓不到就如实指出。
 
 > skill 触发名是 `github-trending`，仓库叫 github-trending-follow。
 
@@ -13,7 +13,7 @@
 | 抓今日 Trending 前十，逐个一句话解读、附链接 | `fetch_trending.py` | github.com/trending 页面 HTML |
 | 对某个感兴趣的项目深挖（描述、README、技术栈、活跃度、适合谁） | `fetch_repo.py` | api.github.com REST |
 
-第二个能力是给第一个兜底的：榜单只给一句话，想真正了解某个项目时，顺着它接着问「详细讲讲第 3 个」或「深入了解 owner/repo」，skill 会去抓这个仓库的元数据和 README，再给一份有依据的中文解读。
+榜单通常只给一句话，想真正了解某个项目时，顺着它接着问「详细讲讲第 3 个」或「深入了解 owner/repo」，skill 会去抓这个仓库的元数据和 README，再给一份有依据的中文解读。
 
 ## 三种用法
 
@@ -22,13 +22,10 @@
 3. **定时自动追踪** —— 让它每天定点抓一份：
    - **OpenClaw**：用 `openclaw cron`，可配 `--announce` 把榜单推到微信等频道。命令见 [`openclaw/SKILL.md`](./openclaw/SKILL.md)。
    - **Claude Code**：用内置 `CronCreate` 建定时任务。
-   - **其他 agent CLI**：skill 本质就是一段 SKILL.md + Python 脚本，任何环境都能用系统级 cron / 任务计划程序定点拉起 agent 来跑它。
-
-> 注意：Claude Code 的定时只在程序开着、空闲时才触发，且 recurring 任务 7 天后过期。想「人不在也能收到」的真后台推送，用 OpenClaw 版或自配系统 cron + 推送渠道。
 
 ## 两个版本
 
-每个版本逻辑相同，差别只在怎么定时、往哪推：
+每个版本逻辑相同，差别只在怎么定时：
 
 - **[`claude-code/`](./claude-code)** —— 放进 Claude Code 的 `.claude/skills/`，用内置 `CronCreate` 定时。通用，不依赖别的环境。
 - **[`openclaw/`](./openclaw)** —— 放进 OpenClaw 的 `skills/`，用 `openclaw cron` 定时、`--announce` 推到微信。需要 OpenClaw 环境。
@@ -47,7 +44,6 @@ cp -r claude-code  你的项目/.claude/skills/github-trending
 ```bash
 cp -r openclaw  ~/.openclaw/skills/github-trending
 ```
-定时与推送命令见 `openclaw/SKILL.md` 的「定时（cron）」一节。
 
 ## 运行环境
 
@@ -57,8 +53,8 @@ cp -r openclaw  ~/.openclaw/skills/github-trending
 
 ## 示例输出
 
-- [`examples/trending-2026-06-08.md`](./examples/trending-2026-06-08.md) —— 今日榜单长什么样
-- [`examples/repo-deepdive-2026-06-08.md`](./examples/repo-deepdive-2026-06-08.md) —— 对单个项目深挖长什么样
+- [`examples/trending-2026-06-08.md`](./examples/trending-2026-06-08.md) —— 今日榜单
+- [`examples/repo-deepdive-2026-06-08.md`](./examples/repo-deepdive-2026-06-08.md) —— 单个项目深挖
 
 ## 设计准则
 
