@@ -47,6 +47,21 @@ metadata:
 2. ...
 ```
 
+## 深入了解某个项目
+
+榜单只给一句话。当用户说"详细讲讲第 3 个 / 深入了解 owner/repo / 这项目细节"时，进一步抓单个仓库：
+
+1. **抓详情**——owner/repo 或完整 GitHub 链接都行：
+   ```bash
+   python "{baseDir}/scripts/fetch_repo.py" owner/repo
+   ```
+   - 走 api.github.com，比 trending 页稳。输出 JSON：描述、主页、语言、star/fork、open issues、topics、license、创建/最近 push 时间、最新 release、README 正文（截断）。
+   - `FETCH_FAILED` 多半是限流：未登录每小时仅 60 次（共享代理出口很快用光）。设环境变量 `GITHUB_TOKEN=<任意 token>` 升到 5000 次/小时再重试。`NOT_FOUND` → 仓库名错或私有。
+
+2. **写解读**——基于抓到的 description + README + 元数据，用中文说清：解决什么问题、核心功能、怎么用（README 有就讲，没有别编）、技术栈与定位、活跃度（star 量级 / 最近 push 距今多久 / 是否 archived / open issues）、适合谁。README 没写的不要脑补，仍嫌不够可对该项目单独 WebSearch 补一句。
+
+3. 末尾附 `url`（和 `homepage` 若有），方便继续追问。
+
 ## 定时（cron）
 本 skill 配合 OpenClaw 内置 cron 使用，示例（每天 09:03 抓取并发到频道）：
 ```bash
